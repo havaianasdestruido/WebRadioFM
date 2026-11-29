@@ -111,28 +111,6 @@ namespace WebRadioFM.Services
                     try { track.Duration = song.Duration; }
                     catch { track.Duration = TimeSpan.Zero; }
 
-                    try
-                    {
-                        var artProp = song.Album?.GetType().GetProperty("Art");
-                        if (artProp != null)
-                        {
-                            var albumArt = artProp.GetValue(song.Album, null);
-                            var getImageMethod = albumArt?.GetType().GetMethod("GetImage");
-                            if (getImageMethod != null)
-                            {
-                                using (var stream = getImageMethod.Invoke(albumArt, null) as System.IO.Stream)
-                                {
-                                    if (stream != null)
-                                    {
-                                        var bitmap = new System.Windows.Media.Imaging.BitmapImage();
-                                        bitmap.SetSource(stream);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    catch { }
-
                     _playlist.Add(track);
                     _songs.Add(song);
                 }
