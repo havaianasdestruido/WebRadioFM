@@ -17,7 +17,7 @@ The app requests media-library access and reads:
 - duration; and
 - the underlying XNA song object for playback.
 
-There is reflection-based code that attempts to retrieve album art and build a `BitmapImage`, but the image is not assigned to a model or control. Audio content is played locally through XNA and is not uploaded by this codebase.
+Library loading reads this metadata only; album art is not read, decoded, or stored. Audio content is played locally through XNA and is not uploaded by this codebase.
 
 ## Data sent to Last.fm
 

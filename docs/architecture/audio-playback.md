@@ -29,13 +29,7 @@ Construction initializes empty track and song lists, index `-1`, shuffle/playing
 
 `LoadSongsFromMusicLibrary()` clears state and enumerates songs sorted by artist then name. Each item becomes a new `Track` with defensive property reads, while the corresponding XNA `Song` is appended to `_songs` at the same index.
 
-The method contains a reflection-based attempt to access album art:
-
-1. inspect `song.Album` for an `Art` property;
-2. invoke `GetImage`;
-3. create a `BitmapImage` and set its source.
-
-The resulting bitmap is not retained, so this work has no visible output.
+The sort keys are `Artist.Name` then `Name`; `Enumerable.OrderBy`/`ThenBy` evaluate each key selector once per song and sort on the cached keys. Library loading reads no album art, because the player UI has no place to show it.
 
 If at least one item exists, `_currentIndex` becomes zero, but playback does not start.
 
