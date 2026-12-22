@@ -27,7 +27,7 @@ npm start
 npm run build
 ```
 
-The development server opens the handbook at `http://localhost:3000/`. Production uses the `/WebRadioFM/` GitHub Pages base path.
+The development server opens the handbook at `http://localhost:3000/`. The published handbook is at <https://pato.is-a.dev/WebRadioFM/>, under the `/WebRadioFM/` GitHub Pages base path.
 
 Quick references:
 

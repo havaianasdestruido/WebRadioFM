@@ -32,7 +32,7 @@ The development server binds to `0.0.0.0` and serves the site at:
 http://localhost:3000/
 ```
 
-Development uses `/` for convenient local and hosted previews. Production builds default to the GitHub Pages project path `/WebRadioFM/`.
+Development uses `/` for convenient local and hosted previews. Production builds default to the GitHub Pages project path `/WebRadioFM/` and are published at `https://pato.is-a.dev/WebRadioFM/`.
 
 Changes to Markdown, React, CSS, sidebars, and config hot-reload.
 
@@ -102,9 +102,15 @@ DOCUSAURUS_BASE_URL=/ npm run build
 
 The value must start and end with `/`.
 
+## Custom domain and canonical URLs
+
+Canonical tags, `og:url`, and `sitemap.xml` are generated from `url` plus `baseUrl` in `docusaurus.config.js`. `url` must be the domain that actually serves the site (`https://pato.is-a.dev`), not the `github.io` address that redirects to it, or search engines receive conflicting canonical signals.
+
+The domain is configured on the `havaianasdestruido.github.io` user site, so this project is served under `/WebRadioFM/`. Do not set a custom domain on this repository: that would move the handbook to a domain root.
+
 ## Links and source editing
 
-`onBrokenLinks: 'throw'` makes unresolved routes fail production builds. The **Edit this page** links target the repository's `main` branch. If the default branch or repository owner changes, update `repositoryUrl`, `url`, `baseUrl`, `organizationName`, and `projectName` together.
+`onBrokenLinks: 'throw'` makes unresolved routes fail production builds. The **Edit this page** links target the repository's `main` branch. If the default branch, repository owner, or custom domain changes, update `repositoryUrl`, `url`, `baseUrl`, `organizationName`, and `projectName` together.
 
 ## Mermaid
 
