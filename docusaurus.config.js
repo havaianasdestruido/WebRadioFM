@@ -10,7 +10,10 @@ const config = {
   tagline: 'Local music. Last.fm history. One tiny Windows Phone app.',
   favicon: 'img/favicon.svg',
 
-  url: 'https://havaianasdestruido.github.io',
+  // Canonical tags, og:url and sitemap.xml are built from url + baseUrl.
+  // The custom domain belongs to the havaianasdestruido.github.io user site,
+  // so this project stays under /WebRadioFM/ (never the domain root).
+  url: 'https://pato.is-a.dev',
   baseUrl: process.env.DOCUSAURUS_BASE_URL || '/WebRadioFM/',
   organizationName: 'havaianasdestruido',
   projectName: 'WebRadioFM',
